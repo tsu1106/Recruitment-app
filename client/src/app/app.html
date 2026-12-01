@@ -1,0 +1,32 @@
+<nav class="bg-white shadow px-6 py-3 flex items-center justify-between">
+  <div class="flex items-center gap-6">
+    <a [routerLink]="auth.isLoggedIn() ? auth.homeRoute() : '/login'"
+       class="text-xl font-bold text-blue-600">RecruitApp</a>
+
+    @if (auth.role() === 'jobseeker') {
+      <a routerLink="/jobs" class="text-sm text-gray-700 hover:text-blue-600">Jobs</a>
+      <a routerLink="/resume" class="text-sm text-gray-700 hover:text-blue-600">My resume</a>
+      <a routerLink="/applications" class="text-sm text-gray-700 hover:text-blue-600">My applications</a>
+    }
+    @if (auth.isLoggedIn()) {
+      <a routerLink="/messages" class="text-sm text-gray-700 hover:text-blue-600">Messages</a>
+    }
+  </div>
+
+  <div class="flex items-center gap-4 text-sm">
+    @if (auth.isLoggedIn()) {
+      <span class="text-gray-600">{{ auth.user()?.name }} ({{ auth.role() }})</span>
+      <button (click)="auth.logout()" class="text-red-600 underline">Log out</button>
+    } @else {
+      <a routerLink="/login" class="text-blue-600">Log in</a>
+      <a routerLink="/register" class="bg-blue-600 text-white px-3 py-1 rounded-lg">Register</a>
+    }
+        @if (auth.role() === 'company') {
+      <a routerLink="/company" class="text-sm text-gray-700 hover:text-blue-600">My jobs</a>
+    }
+  </div>
+</nav>
+
+<main class="max-w-5xl mx-auto p-6">
+  <router-outlet />
+</main>
